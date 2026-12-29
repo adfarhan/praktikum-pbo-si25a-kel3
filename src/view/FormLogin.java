@@ -91,6 +91,8 @@ public class FormLogin extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Serif", 1, 12)); // NOI18N
         jLabel2.setText("Password");
 
+        txtPw.addActionListener(this::txtPwActionPerformed);
+
         jPanel2.setBackground(new java.awt.Color(102, 204, 255));
 
         jLabel3.setFont(new java.awt.Font("Traditional Arabic", 1, 18)); // NOI18N
@@ -197,6 +199,10 @@ public class FormLogin extends javax.swing.JFrame {
         txtUsn.setText("");
         txtPw.setText("");
     }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void txtPwActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPwActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPwActionPerformed
 
     /**
      * @param args the command line arguments
