@@ -25,6 +25,10 @@ public class KoneksiDB {
     private static final String USER = "root";
     private static final String PASS = "";
     private static Connection conn;
+    
+    private KoneksiDB() {
+        // mencegah instansiasi, class ini dipakai secara static
+    }
 
     public static Connection getConnection() throws SQLException {
         if (conn == null || conn.isClosed()) {

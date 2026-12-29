@@ -17,17 +17,44 @@ package model;
  * @author Asus
  */
 public class UserSession {
-   private final String username;
-    private final String namaLengkap;
-    private final String role; // "Admin" atau "Dosen"
+   private int idUser;
+    private String username;
+    private String namaLengkap;
+    private String role; // "admin" atau "kasir"
 
-    public UserSession(String u, String n, String r) {
-        this.username = u;
-        this.namaLengkap = n;
-        this.role = r;
+    public UserSession(int idUser, String username, String namaLengkap, String role) {
+        this.idUser = idUser;
+        this.username = username;
+        this.namaLengkap = namaLengkap;
+        this.role = role;
     }
 
-    public String getUsername()    { return username; }
-    public String getNamaLengkap() { return namaLengkap; }
-    public String getRole()        { return role; } 
+    public int getIdUser() {
+        return idUser;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getNamaLengkap() {
+        return namaLengkap;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public boolean isAdmin() {
+        return "admin".equalsIgnoreCase(role);
+    }
+
+    public boolean isKasir() {
+        return "kasir".equalsIgnoreCase(role);
+    }
+
+    @Override
+    public String toString() {
+        return namaLengkap + " (" + role + ")";
+    }
 }
