@@ -15,6 +15,7 @@ package config;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Asus
@@ -30,9 +31,17 @@ public class KoneksiDB {
         // mencegah instansiasi, class ini dipakai secara static
     }
 
-    public static Connection getConnection() throws SQLException {
-        if (conn == null || conn.isClosed()) {
-            conn = DriverManager.getConnection(URL, USER, PASS);
+     public static Connection getConnection() {
+        try {
+            if (conn == null || conn.isClosed()) {
+                conn = DriverManager.getConnection(URL, USER, PASS);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Gagal terhubung ke database:\n" + e.getMessage(),
+                    "Koneksi Database Error",
+                    JOptionPane.ERROR_MESSAGE);
+            conn = null;
         }
         return conn;
     }

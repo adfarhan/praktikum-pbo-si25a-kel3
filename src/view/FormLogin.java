@@ -11,6 +11,7 @@
  */
 
 package view;
+import dao.AuthDAO;
 import javax.swing.JOptionPane;
 import model.UserSession;
 /**
@@ -20,13 +21,47 @@ import model.UserSession;
 public class FormLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormLogin.class.getName());
-
+    private final AuthDAO authDAO = new AuthDAO();
     /**
      * Creates new form FormLogin
      */
     public FormLogin() {
         initComponents();
+        setLocationRelativeTo(null);
+        // Enter di field password juga memicu login
+        txtPw.addActionListener(e -> prosesLogin());
     }
+    
+    private void prosesLogin() {
+        String username = txtUsn.getText().trim();
+        String password = txtPw.getText().trim();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Username dan password wajib diisi.",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        UserSession session = authDAO.login(username, password);
+
+        if (session != null) {
+            JOptionPane.showMessageDialog(this,
+                    "Login berhasil. Selamat datang, " + session.getNamaLengkap() + "!",
+                    "Sukses", JOptionPane.INFORMATION_MESSAGE);
+
+            // Kirim UserSession ke FormUtama, lalu tutup form login
+            FormUtama formUtama = new FormUtama(session);
+            formUtama.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Username atau password salah.",
+                    "Login Gagal", JOptionPane.ERROR_MESSAGE);
+            txtPw.setText("");
+        }
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -86,8 +121,10 @@ public class FormLogin extends javax.swing.JFrame {
         );
 
         btnBatal.setText("Batal");
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         btnMasuk.setText("Masuk");
+        btnMasuk.addActionListener(this::btnMasukActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -149,6 +186,17 @@ public class FormLogin extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
+        // TODO add your handling code here:
+        prosesLogin();
+    }//GEN-LAST:event_btnMasukActionPerformed
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        txtUsn.setText("");
+        txtPw.setText("");
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
