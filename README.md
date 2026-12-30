@@ -13,7 +13,7 @@ Aplikasi desktop (Java Swing) untuk mengelola kategori barang, daftar produk bes
 | No | Nama Lengkap | NIM | Peran |
 |----|--------------|-----|-------|
 | 1  | Ade Farhan Gunawan | 7020250015 | Arsitek DB & Auth |
-| 2  | _Nama Anggota 2_ | _NIM_ | _Peran (misal: UI/UX & Form Kategori)_ |
+| 2  | Afifah Rahma | 7020250021 | Navigasi & Master |
 | 3  | _Nama Anggota 3_ | _NIM_ | _Peran (misal: Modul Barang/Stok)_ |
 | 4  | _Nama Anggota 4_ | _NIM_ | _Peran (misal: Modul Transaksi)_ |
 
