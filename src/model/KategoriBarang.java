@@ -14,8 +14,8 @@ package model;
 public class KategoriBarang {
     
 private int idKategori;
-    private String namaKategori;
-    private String keterangan;
+private String namaKategori;
+private String keterangan;
 
     public KategoriBarang(int idKategori,
                           String namaKategori,

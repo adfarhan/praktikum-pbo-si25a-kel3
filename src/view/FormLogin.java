@@ -96,7 +96,7 @@ public class FormLogin extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(102, 204, 255));
 
         jLabel3.setFont(new java.awt.Font("Traditional Arabic", 1, 18)); // NOI18N
-        jLabel3.setText("From Login");
+        jLabel3.setText("Form Login");
 
         jLabel4.setFont(new java.awt.Font("Serif", 0, 12)); // NOI18N
         jLabel4.setText("Masukan username dan password!");
