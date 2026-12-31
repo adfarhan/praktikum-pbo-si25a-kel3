@@ -21,16 +21,26 @@ public class FormUtama extends javax.swing.JFrame {
         private UserSession session;
 
     public FormUtama() {
-        initComponentsSementara();
-    }
+    initComponents();
+    setLocationRelativeTo(null);
+}
 
-    public FormUtama(UserSession session) {
-        this.session = session;
-        initComponentsSementara();
-        setTitle("Form Utama - Login sebagai: " + session.getNamaLengkap()
-                + " (" + session.getRole() + ")");
-    }
+public FormUtama(UserSession session) {
+    this.session = session;        // simpan data user yang login
+    initComponents();              // bangun tampilan dari tab Design
+    setLocationRelativeTo(null);   // posisi di tengah layar
 
+    // isi label dengan data user
+    lblNamaUser.setText(session.getNamaLengkap());
+    lblRoleUser.setText("Login sebagai: " + session.getRole());
+    lblStatusUser.setText("Pengguna: " + session.getUsername());
+
+    // Logout: buka login lagi, tutup form utama
+    mnuLogout.addActionListener(e -> {
+        new FormLogin().setVisible(true);
+        dispose();
+    });
+}
     private void initComponentsSementara() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(500, 350);
@@ -345,14 +355,17 @@ public class FormUtama extends javax.swing.JFrame {
 
     private void mnuDataBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuDataBarangActionPerformed
         // TODO add your handling code here:
+       new DialogBarang(this, true).setVisible(true);
     }//GEN-LAST:event_mnuDataBarangActionPerformed
 
     private void mnuKategoriBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuKategoriBarangActionPerformed
         // TODO add your handling code here:
+         new DialogKategoriBarang(this, true).setVisible(true);
     }//GEN-LAST:event_mnuKategoriBarangActionPerformed
 
     private void mnuTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuTransaksiActionPerformed
         // TODO add your handling code here:
+        new DialogTransaksi(this, true, session).setVisible(true);
     }//GEN-LAST:event_mnuTransaksiActionPerformed
 
     private void mnuTentangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuTentangActionPerformed
