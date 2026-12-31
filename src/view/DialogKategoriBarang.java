@@ -6,11 +6,10 @@ package view;
 
 import dao.KategoriBarangDAO;
 import model.KategoriBarang;
-
 import java.sql.SQLException;
 import java.util.List;
-
 import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -22,17 +21,29 @@ import javax.swing.table.DefaultTableModel;
 
 public class DialogKategoriBarang extends javax.swing.JDialog {
     private KategoriBarangDAO kategoriDAO = new KategoriBarangDAO();
-
+    
     private DefaultTableModel modelTabel;
+    private final boolean isAdmin;
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogKategoriBarang.class.getName());
 
     /**
      * Creates new form DialogKategoriBarang
      */
-    public DialogKategoriBarang(java.awt.Frame parent, boolean modal) {
+    public DialogKategoriBarang(java.awt.Frame parent, boolean modal, boolean isAdmin) {
         super(parent, modal);
+        this.isAdmin = isAdmin;
         initComponents();
         
+        // Mengatur hak akses berdasarkan role
+btnSimpan.setEnabled(isAdmin);
+btnUbah.setEnabled(isAdmin);
+btnHapus.setEnabled(isAdmin);
+btnReset.setEnabled(isAdmin);
+        
+txtNamaKategori.setEditable(isAdmin);
+txtKeterangan.setEditable(isAdmin);
+
     setLocationRelativeTo(parent);
 
     aturTabel();
@@ -61,7 +72,11 @@ public class DialogKategoriBarang extends javax.swing.JDialog {
         };
 
         tblKategori.setModel(modelTabel);
-    }
+        tblKategori.setSelectionMode(
+    javax.swing.ListSelectionModel.SINGLE_SELECTION
+);
+tblKategori.setRowHeight(24);
+            }
 
     // MENAMPILKAN DATA DARI DATABASE
  
@@ -94,6 +109,7 @@ private void tampilData() {
     }
 
     private void simpanKategori() {
+        if (!isAdmin) return;
 
         String nama = txtNamaKategori.getText().trim();
         String keterangan = txtKeterangan.getText().trim();
@@ -162,6 +178,7 @@ private void tampilData() {
     }
 }
     private void ubahKategori() {
+        if (!isAdmin) return;
 
     int baris = tblKategori.getSelectedRow();
 
@@ -256,6 +273,7 @@ private void tampilData() {
     }
 }
    private void hapusKategori() {
+       if (!isAdmin) return;
 
     int baris = tblKategori.getSelectedRow();
 
@@ -319,6 +337,7 @@ private void tampilData() {
     }
 } 
    private void resetForm() {
+       if (!isAdmin) return;
 
     txtNamaKategori.setText("");
     txtKeterangan.setText("");
@@ -538,7 +557,7 @@ private void tampilData() {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                DialogKategoriBarang dialog = new DialogKategoriBarang(new javax.swing.JFrame(), true);
+                DialogKategoriBarang dialog = new DialogKategoriBarang(new javax.swing.JFrame(), true, true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {

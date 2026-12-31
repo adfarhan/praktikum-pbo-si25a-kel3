@@ -155,7 +155,7 @@
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Traditional Arabic" size="18" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="From Login"/>
+                <Property name="text" type="java.lang.String" value="Form Login"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel4">

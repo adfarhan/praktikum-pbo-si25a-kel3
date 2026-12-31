@@ -44,10 +44,12 @@ public class KategoriBarangDAO {
         String sql = "SELECT id_kategori, nama_kategori, keterangan "
                    + "FROM tb_kategori_barang "
                    + "ORDER BY id_kategori";
+     
+        try (Connection conn = getConnectionOrThrow();
+     PreparedStatement ps = conn.prepareStatement(sql);
+     ResultSet rs = ps.executeQuery()) {
 
-        try (Connection conn = KoneksiDB.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+
 
             while (rs.next()) {
 
@@ -71,8 +73,8 @@ public class KategoriBarangDAO {
         String sql = "INSERT INTO tb_kategori_barang "
                    + "(nama_kategori, keterangan) VALUES (?, ?)";
 
-        try (Connection conn = KoneksiDB.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = getConnectionOrThrow();
+     PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kategori.getNamaKategori());
             ps.setString(2, kategori.getKeterangan());
@@ -89,8 +91,8 @@ public class KategoriBarangDAO {
                    + "SET nama_kategori = ?, keterangan = ? "
                    + "WHERE id_kategori = ?";
 
-        try (Connection conn = KoneksiDB.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = getConnectionOrThrow();
+     PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, kategori.getNamaKategori());
             ps.setString(2, kategori.getKeterangan());

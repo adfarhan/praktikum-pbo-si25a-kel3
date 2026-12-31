@@ -3,14 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
 import model.UserSession;
+
 /**
- *
- * @author Asus
+ * Proyek   : Praktikum PBO Kelompok 3 - Koperasi Mahasiswa
+ * Prodi    : Sistem Informasi UNIGAL 2026
+ * @author  : Afifah Rahma (7020250021)
+ * Peran    : Navigasi & Master
  */
+
 public class FormUtama extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormUtama.class.getName());
@@ -23,36 +27,74 @@ public class FormUtama extends javax.swing.JFrame {
     public FormUtama() {
     initComponents();
     setLocationRelativeTo(null);
+    terapkanSession();
 }
 
 public FormUtama(UserSession session) {
-    this.session = session;        // simpan data user yang login
-    initComponents();              // bangun tampilan dari tab Design
-    setLocationRelativeTo(null);   // posisi di tengah layar
-
-    // isi label dengan data user
-    lblNamaUser.setText(session.getNamaLengkap());
-    lblRoleUser.setText("Login sebagai: " + session.getRole());
-    lblStatusUser.setText("Pengguna: " + session.getUsername());
-
-    // Logout: buka login lagi, tutup form utama
-    mnuLogout.addActionListener(e -> {
-        new FormLogin().setVisible(true);
-        dispose();
-    });
+    this.session = session;        
+    initComponents();             
+    setLocationRelativeTo(null);  
+    terapkanSession();
 }
-    private void initComponentsSementara() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(500, 350);
-        setLocationRelativeTo(null);
 
-        String info = (session != null)
-                ? "Login berhasil sebagai: " + session.getNamaLengkap()
-                  + " (" + session.getRole() + ")"
-                : "Form Utama (stub sementara)";
+    
+private void terapkanSession() {
+        boolean isAdmin = (session != null && session.isAdmin());
 
-        JLabel lblInfo = new JLabel(info, SwingConstants.CENTER);
-        getContentPane().add(lblInfo);
+        if (session != null) {
+            String nama = session.getNamaLengkap();
+            String role = session.getRole();
+
+            setTitle("Form Utama - " + nama + " (" + role + ")");
+            lblNamaUser.setText("Nama Pengguna: " + nama);
+            lblRoleUser.setText("Login sebagai: " + role);
+            lblStatusUser.setText("Pengguna: " + nama + " | Role: " + role);
+        } else {
+            setTitle("Form Utama - Mode Preview");
+            lblNamaUser.setText("Nama Pengguna: Tamu");
+            lblRoleUser.setText("Login sebagai: -");
+            lblStatusUser.setText("Pengguna: -");
+        }
+        
+// Hak akses role: admin kelola master & barang; kasir fokus transaksi
+        mnuKategoriBarang.setEnabled(isAdmin);
+        mnuDataBarang.setEnabled(isAdmin);
+        mnuTransaksi.setEnabled(true);
+
+        jPanel6.setEnabled(isAdmin);
+        jPanel4.setEnabled(isAdmin);
+        jPanel5.setEnabled(true);
+    }
+
+private void bukaKategoriBarang() {
+    boolean isAdmin = (session != null && session.isAdmin());
+    if (!isAdmin) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Menu Kategori Barang hanya dapat diakses oleh Admin.",
+                "Akses Ditolak",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+    new DialogKategoriBarang(this, true, true).setVisible(true);
+}
+
+    private void bukaDataBarang() {
+        if (session != null && !session.isAdmin()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Menu Data Barang hanya dapat diakses oleh Admin.",
+                    "Akses Ditolak",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+        new DialogBarang(this, true).setVisible(true);
+    }
+
+    private void bukaTransaksi() {
+        new DialogTransaksi(this, true, session).setVisible(true);
     }
 
     /**
@@ -85,8 +127,8 @@ public FormUtama(UserSession session) {
         lblStatusUser = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         mnuFile = new javax.swing.JMenu();
-        mnuLogout = new javax.swing.JMenuItem();
         mnuKeluar = new javax.swing.JMenuItem();
+        mnuLogout = new javax.swing.JMenuItem();
         mnuData = new javax.swing.JMenu();
         mnuKategoriBarang = new javax.swing.JMenuItem();
         mnuDataBarang = new javax.swing.JMenuItem();
@@ -142,6 +184,11 @@ public FormUtama(UserSession session) {
 
         jPanel4.setBackground(new java.awt.Color(234, 244, 255));
         jPanel4.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel4MouseClicked(evt);
+            }
+        });
 
         jLabel9.setText("- Pengelolaan Barang");
 
@@ -172,6 +219,11 @@ public FormUtama(UserSession session) {
 
         jPanel5.setBackground(new java.awt.Color(234, 244, 255));
         jPanel5.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel5MouseClicked(evt);
+            }
+        });
 
         jLabel11.setText("- Transaksi Penjualan");
 
@@ -201,6 +253,11 @@ public FormUtama(UserSession session) {
 
         jPanel6.setBackground(new java.awt.Color(237, 246, 255));
         jPanel6.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel6MouseClicked(evt);
+            }
+        });
 
         jLabel7.setText("- Pengelolaan Kategori Barang");
 
@@ -296,12 +353,13 @@ public FormUtama(UserSession session) {
 
         mnuFile.setText("File");
 
-        mnuLogout.setText("Logout");
-        mnuFile.add(mnuLogout);
-
         mnuKeluar.setText("Keluar");
         mnuKeluar.addActionListener(this::mnuKeluarActionPerformed);
         mnuFile.add(mnuKeluar);
+
+        mnuLogout.setText("Logout");
+        mnuLogout.addActionListener(this::mnuLogoutActionPerformed);
+        mnuFile.add(mnuLogout);
 
         jMenuBar1.add(mnuFile);
 
@@ -351,30 +409,84 @@ public FormUtama(UserSession session) {
 
     private void mnuKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuKeluarActionPerformed
         // TODO add your handling code here:
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin keluar dari aplikasi?",
+                "Konfirmasi Keluar",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_mnuKeluarActionPerformed
 
     private void mnuDataBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuDataBarangActionPerformed
         // TODO add your handling code here:
-       new DialogBarang(this, true).setVisible(true);
+        bukaDataBarang();
     }//GEN-LAST:event_mnuDataBarangActionPerformed
 
     private void mnuKategoriBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuKategoriBarangActionPerformed
-        // TODO add your handling code here:
-         new DialogKategoriBarang(this, true).setVisible(true);
+bukaKategoriBarang();
     }//GEN-LAST:event_mnuKategoriBarangActionPerformed
 
     private void mnuTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuTransaksiActionPerformed
         // TODO add your handling code here:
-        new DialogTransaksi(this, true, session).setVisible(true);
+        bukaTransaksi();
     }//GEN-LAST:event_mnuTransaksiActionPerformed
 
     private void mnuTentangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuTentangActionPerformed
         // TODO add your handling code here:
+        JOptionPane.showMessageDialog(
+                this,
+                "Sistem Kasir & Stok Koperasi Mahasiswa\n"
+                + "Praktikum PBO Kelompok 3\n"
+                + "Sistem Informasi - Universitas Galuh (2026)",
+                "Tentang Aplikasi",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }//GEN-LAST:event_mnuTentangActionPerformed
 
     private void lblStatusUserMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblStatusUserMouseClicked
         // TODO add your handling code here:
+        if (session != null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "User: " + session.getNamaLengkap()
+                    + "\nUsername: " + session.getUsername()
+                    + "\nRole: " + session.getRole(),
+                    "Informasi Sesi",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
     }//GEN-LAST:event_lblStatusUserMouseClicked
+
+    private void jPanel4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel4MouseClicked
+        // TODO add your handling code here:
+        bukaDataBarang();
+    }//GEN-LAST:event_jPanel4MouseClicked
+
+    private void jPanel5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel5MouseClicked
+        // TODO add your handling code here:
+        bukaTransaksi();
+    }//GEN-LAST:event_jPanel5MouseClicked
+
+    private void mnuLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuLogoutActionPerformed
+int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin logout dan kembali ke halaman login?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            new FormLogin().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_mnuLogoutActionPerformed
+
+    private void jPanel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel6MouseClicked
+        // TODO add your handling code here:
+        bukaKategoriBarang();
+    }//GEN-LAST:event_jPanel6MouseClicked
 
     /**
      * @param args the command line arguments
