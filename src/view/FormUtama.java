@@ -4,6 +4,7 @@
  */
 package view;
 
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import model.UserSession;
 
@@ -22,19 +23,21 @@ public class FormUtama extends javax.swing.JFrame {
      * Creates new form FormUtama
      */
         private UserSession session;
-        
-public FormUtama() {
-        initComponents();
-        setLocationRelativeTo(null);
-        terapkanSession();
-    }
-public FormUtama(UserSession session) {
-    this.session = session;
+
+    public FormUtama() {
     initComponents();
     setLocationRelativeTo(null);
     terapkanSession();
 }
 
+public FormUtama(UserSession session) {
+    this.session = session;        
+    initComponents();             
+    setLocationRelativeTo(null);  
+    terapkanSession();
+}
+
+    
 private void terapkanSession() {
         boolean isAdmin = (session != null && session.isAdmin());
 
@@ -64,17 +67,18 @@ private void terapkanSession() {
     }
 
 private void bukaKategoriBarang() {
-        if (session != null && !session.isAdmin()) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Menu Kategori Barang hanya dapat diakses oleh Admin.",
-                    "Akses Ditolak",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-        new DialogKategoriBarang(this, true).setVisible(true);
+    boolean isAdmin = (session != null && session.isAdmin());
+    if (!isAdmin) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Menu Kategori Barang hanya dapat diakses oleh Admin.",
+                "Akses Ditolak",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
     }
+    new DialogKategoriBarang(this, true, true).setVisible(true);
+}
 
     private void bukaDataBarang() {
         if (session != null && !session.isAdmin()) {
